@@ -39,6 +39,32 @@ Verkabelung, Webeditor, MIDI-Belegung und Klangarchiv sind in [firmware/README.m
 
 > **Nur im eigenen Netz betreiben.** Das Kennwort des Setup-WLANs ist öffentlich, und Editor und Firmware-Update im Heimnetz haben keine Anmeldung. Keine Portweiterleitung zum Synth einrichten.
 
+## Klangbänke
+
+In [`presets/`](presets/) liegen acht zusätzliche Bänke mit je 32 Klängen im DX7-Format (4104 Byte). Im Plugin mit **Laden** öffnen, auf dem ESP32 im Webeditor unter *Speicher → Klangarchiv → SysEx importieren*.
+
+| Bank | Klänge (Auswahl) |
+|---|---|
+| Claude FM Bank 1 | Soft EP, FM Bass, Big Brass, Strings, Drawbar, Bells, Marimba, Saw Lead … |
+| Claude FM Percussion | Kicks, Snares, Rimshot, Clap, Hi-Hats … |
+| Claude FM FX | Laser, Pew Pew, Siren, Alarm, UFO, Riser, Wind … |
+| Würfel 1 BRUELL | Brüller, Knurr, Fauch, Growl, Wutanfall, Brummbär … |
+| Würfel 2 SCHLEIM | Glibber, Blubb, Giftgrün, Säure, Tropfen, Schlonz … |
+| Würfel 3 HOCHSPANNUNG | Tesla, Funkenflug, Kurzschluss, Brumm 50 Hz, Blitz, Starkstrom … |
+| Würfel 4 GEBISS | Bissig, Klapperzahn, Milchzahn, Karies EP, Zahnarzt, Spieluhr … |
+| Würfel 5 LILA NEBEL | Lila Nebel, Nebelbank, Geisterchor, Dunkelfeld, Dämmerung, Tiefsee … |
+
+## Gehäuse
+
+<img src="docs/hardware.webp" alt="Phasenwerk³ im gedruckten Gehäuse am MIDI-Keyboard" width="320" align="right">
+
+In [`gehaeuse/`](gehaeuse/) liegt ein Würfel-Gehäuse zum 3D-Drucken:
+
+- [`Box_Becher.stl`](gehaeuse/Box_Becher.stl): Unterteil, 109 × 109 × 66 mm
+- [`Box_Front.stl`](gehaeuse/Box_Front.stl): Deckel mit Lautsprechergitter, 109 × 109 × 19 mm
+
+<br clear="right">
+
 ## Stand der Tests
 
 Beide Teile wurden am Rechner gebaut und geprüft: Klangerzeugung, MIDI, SysEx, Speicherlogik und beim Plugin die 47 Tests des Steinberg-Validators. Das Plugin wurde zusätzlich in einer Windows-DAW getestet, die Firmware Studio 2.7 auf echter ESP32-S3-Hardware.
@@ -48,6 +74,8 @@ Beide Teile wurden am Rechner gebaut und geprüft: Klangerzeugung, MIDI, SysEx, 
 ```
 firmware/   Arduino-Sketch, Webeditor (index.html → embed.py → web.h), Tests, SysEx-Bänke
 vst3/       Plugin-Quellcode, Win32-Oberfläche, Tests, Build-Skript
+presets/    zusätzliche DX7-Klangbänke
+gehaeuse/   STL-Dateien für das Gehäuse
 docs/       Bilder für diese Seite
 ```
 
