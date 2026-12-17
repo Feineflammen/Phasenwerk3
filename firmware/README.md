@@ -236,7 +236,7 @@ Beispielbank.syx enthält 32 eigene Varianten. Eine importierte Bank liegt im RA
 
 Die Klangerzeugung ist eine Annäherung mit sechs Sinusoperatoren, 32 Routings, Feedback, Hüllkurven, Key Scaling, LFO und einfacher Mono-Effektsektion. Die Zeit- und Pegelkennlinien, Detune und Modulation sind nicht auf ein Yamaha-Original kalibriert. Studio verwendet nichtlineare Pegel- und Hüllkurvenkennlinien, blendet Oszillatoren kurz vor der halben Abtastrate aus und blendet verdrängte Stimmen über einen Block aus. Bei extremen Einstellungen sind weiterhin hörbare Aliasanteile möglich. Der DSP-Wert zeigt die längste Rechenzeit der letzten 75 Audioblöcke relativ zum Zeitbudget von 2,18 bzw. 2 ms pro Block, inklusive Unterbrechungen. Der Fehlerzähler erfasst Zeitüberschreitungen, Queue-Überläufe und I²S-Schreibfehler, modulo 256. Er ersetzt keine Messung der tatsächlichen Audioqualität.
 
-Die Softwaretests am Rechner umfassen die MIDI- und SysEx-Verarbeitung, die Klangerzeugung, simulierte Mehrstimmigkeit und die Übereinstimmung der 32 Routings mit den Daten des Webeditors. Am echten ESP32-S3 sind die neue Firmware, WLAN, MIDI-Schaltung, Flash-Speicherung, Latenz und stabile Stimmenzahl noch zu prüfen.
+Die Softwaretests am Rechner umfassen die MIDI- und SysEx-Verarbeitung, die Klangerzeugung, simulierte Mehrstimmigkeit und die Übereinstimmung der 32 Routings mit den Daten des Webeditors. Die Firmware wurde außerdem auf einem echten ESP32-S3 getestet. Die stabile Stimmenzahl hängt vom einzelnen Board ab und lässt sich mit der DSP-Messung im Editor prüfen.
 
 ### Ausgangssignal
 
@@ -282,6 +282,6 @@ mkdir -p test-output
 (cd test-output && ../check-sounds > demo.raw)
 ```
 
-Die App wurde mit Arduino-ESP32 2.0.17 für ESP32-S3 kompiliert. Größe, Gerätekennung, eingebettete Oberfläche und Prüfsummen sind geprüft. Die Speicherlogik wurde auf dem Rechner mit 80 Banken und 80 Einzelklängen geprüft. Die Tests für 2.7 umfassen alle 68 mitgelieferten SysEx-Stimmen mit beiden Abtastraten sowie die OTA-Formatprüfung von 2.6. Ein WLAN-Upload und ein Laufzeittest auf dem Board wurden nicht durchgeführt. Der Test auf echter Hardware mit LittleFS steht aus. Lizenzhinweise und Routing-Quellen stehen in NOTICE.txt.
+Die App wurde mit Arduino-ESP32 2.0.17 für ESP32-S3 kompiliert. Größe, Gerätekennung, eingebettete Oberfläche und Prüfsummen sind geprüft. Die Speicherlogik wurde auf dem Rechner mit 80 Banken und 80 Einzelklängen geprüft. Die Tests für 2.7 umfassen alle 68 mitgelieferten SysEx-Stimmen mit beiden Abtastraten sowie die OTA-Formatprüfung von 2.6. Studio 2.7 wurde zusätzlich auf echter Hardware getestet. Lizenzhinweise und Routing-Quellen stehen in NOTICE.txt.
 
 SHA-256 der Update-Datei `6d96fc3b654fdf6a171d2a99b6dbba54e98fdfbe3d723f782af92f8c21c94cd2`

@@ -41,7 +41,7 @@ Verkabelung, Webeditor, MIDI-Belegung und Klangarchiv sind in [firmware/README.m
 
 ## Stand der Tests
 
-Beide Teile wurden am Rechner gebaut und geprüft: Klangerzeugung, MIDI, SysEx, Speicherlogik und beim Plugin die 47 Tests des Steinberg-Validators. **Noch nicht geprüft** sind der Betrieb von Studio 2.7 auf echter Hardware (WLAN-Update, LittleFS, stabile Stimmenzahl) und das Plugin in einer Windows-DAW. Rückmeldungen sind willkommen.
+Beide Teile wurden am Rechner gebaut und geprüft: Klangerzeugung, MIDI, SysEx, Speicherlogik und beim Plugin die 47 Tests des Steinberg-Validators. Das Plugin wurde zusätzlich in einer Windows-DAW getestet, die Firmware Studio 2.7 auf echter ESP32-S3-Hardware.
 
 ## Aufbau
 
