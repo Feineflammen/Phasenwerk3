@@ -1,0 +1,14 @@
+# Builds und Testausgaben
+*.o
+*.exe
+*.bin
+*.raw
+Phasenwerk3.vst3/
+build/
+vst3/test/
+firmware/test-output/
+firmware/archiv.*
+firmware/check
+firmware/check-*
+firmware/tone
+vst3/check

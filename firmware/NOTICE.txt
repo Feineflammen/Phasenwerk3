@@ -1,0 +1,35 @@
+Phasenwerk³ Live
+Die Routingdaten in routes.h wurden aus den Operator-Verbindungen in
+https://github.com/google/music-synthesizer-for-android/blob/master/app/src/main/jni/fm_core.cc
+abgeleitet. Copyright 2012 Google Inc., Apache License 2.0 (Apache-2.0.txt).
+Änderung: Umrechnung der Buszuordnungen in Listen von Eingängen, Trägern
+und Feedback-Quellen für einen eigenen Synthesekern.
+Arduino-ESP32 2.0.17 und ESP-IDF 4.4.7 sind externe Build-Abhängigkeiten.
+https://github.com/espressif/arduino-esp32/tree/2.0.17
+https://github.com/espressif/esp-idf/tree/v4.4.7
+
+Phasenwerk³ Studio 2.7 DX7 engine
+
+Includes modified portions and data from the following Apache 2.0 works.
+
+Music Synthesizer for Android (MSFA)
+Copyright 2012 Google Inc.
+Copyright 2013 Google Inc.
+https://github.com/google/music-synthesizer-for-android/tree/master/app/src/main/jni
+fm_core.cc, fm_op_kernel.cc, pitchenv.cc, lfo.cc, env.cc, dx7note.cc
+
+Dexed (Apache-licensed MSFA portions only)
+Copyright 2012 Google Inc.
+Copyright 2013 Google Inc.
+Copyright 2016-2017 Pascal Gauthier.
+Copyright 2017 Pascal Gauthier.
+https://github.com/asb2m10/dexed/tree/v0.9.6/Source/msfa
+env.cc and dx7note.cc
+LFO rate table also present in Dexed
+https://github.com/asb2m10/dexed/blob/master/Source/msfa/lfo.cc
+
+The Apache License, Version 2.0 is included in Apache-2.0.txt.
+Modifications in synth.h and dx7_tables.h include namespaced data, new
+96-frame DSP, rescaling and interpolation, algorithm bus implementation,
+multi-operator feedback, note management, envelope timing, output and effects.
+No Dexed plugin, Yamaha ROM or factory sound banks are included.

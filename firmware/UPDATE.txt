@@ -1,0 +1,33 @@
+Phasenwerk³ Studio 2.7
+FM-Synthesizer für den ESP32-S3 SuperMini mit 4 MB Flash
+
+Update von Studio 2.6
+1. Im bisherigen Editor ungespeicherte Klänge und die aktuelle RAM-Bank
+   exportieren. Den Editor im Heimnetz über die bisherige Adresse öffnen.
+2. Neben WLAN das Reglersymbol öffnen. Unter „Firmware über WLAN“ die
+   entpackte Datei Phasenwerk3-Studio-2.7.bin wählen.
+3. „Update installieren“ bestätigen. Das Gerät bis zum Neustart am Strom lassen.
+4. Im Heimnetz http://phasenwerk3.local/ oder die IP des Geräts öffnen.
+   Im Systemdialog muss die Version 2.7 stehen. Die alte Browserseite
+   verbindet sich nach dem Namenswechsel möglicherweise nicht von selbst.
+
+Die bisherigen Speicherplätze, das Klangarchiv, die Audioeinstellungen und
+die Zugangsdaten des Heimnetzes verwenden weiterhin dieselben Speicherorte.
+
+Setup nach dem Wechsel auf 2.7
+Ohne gespeichertes WLAN startet der Synth im Setup-Modus. Bei Bedarf im
+laufenden Betrieb BOOT fünf Sekunden halten und loslassen.
+
+WLAN              Phasenwerk3-Setup
+Standardkennwort  Phasenwerk3-Start
+Setup-Seite       http://192.168.4.1/
+
+Das Standardkennwort ist öffentlich. Der Editor und das Update im lokalen
+Netz haben keine eigene Anmeldung. Nur in einem vertrauenswürdigen Netz
+verwenden. Keine Portweiterleitung zum Synth einrichten.
+
+Erstinstallation
+Die BIN ist ein App-Update für das bestehende Studio-Partitionslayout.
+Für ein leeres Board den Sketch aus dem vollständigen Projekt per USB
+mit Arduino-ESP32 2.0.17 installieren. Die Einstellungen stehen in
+Studio27/README.md unter „Selbst bauen“.

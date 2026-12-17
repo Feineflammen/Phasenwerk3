@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phasenwerk³ Studio</title>
+<link rel="icon" type="image/jpeg" href="art/icon.jpg">
+<link rel="apple-touch-icon" href="art/icon.jpg">
+<meta name="apple-mobile-web-app-title" content="Phasenwerk³">
+<meta name="theme-color" content="#14171a">
+<style>
+*{box-sizing:border-box}html{--bg:#181b1c;--panel:#242829;--edge:#3b4040;--mute:#a9b0ad;--ink:#f4f3e8;--accent:#ff8150;--green:#b0e1ad;color-scheme:dark;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+body{margin:0 auto;max-width:1020px;padding:0 18px 22px}button,input,select{font:inherit;min-width:0}button,select,input[type=text],input[type=number]{border:1px solid #474d4d;color:var(--ink);border-radius:7px;background:#303536;min-height:39px;padding:7px 12px}
+button{cursor:pointer;touch-action:manipulation;font-weight:600}button:hover{border-color:var(--accent)}button:active{transform:translateY(1px)}button.sel,.primary{color:#211908;background:var(--accent);border-color:var(--accent)}button:disabled,select:disabled{opacity:.5}h1{font-size:23px;margin:0;font-weight:850;font-style:italic;letter-spacing:-1px}h1 b{color:var(--accent)}h2{font-size:16px;margin:0 0 15px;font-weight:650}p{color:var(--mute);line-height:1.55;margin:10px 0 0}small,.tag{font:12px ui-monospace,monospace;color:var(--mute)}
+header,.line,.group,.stats,.strip,nav,.switch{display:flex;align-items:center;gap:10px}header,.line,.stats{justify-content:space-between}header{padding:18px 0}.line{flex-wrap:wrap}.grow{flex:1;min-width:0}.tag{letter-spacing:1px;text-transform:uppercase}#link{color:var(--accent);letter-spacing:0}#link.up{color:var(--green)}.strip{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px;gap:18px}.lcd{background:#c0d8bc;color:#14251e;border-radius:6px;padding:8px 12px;min-width:0;flex:1}.lcd small{color:#385444}.lcd select{display:block;width:100%;border:0;background:#c0d8bc;color:#152921;font:700 22px ui-monospace,monospace;padding:0;min-height:31px}.lcd option{background:#cee1c9}.level{width:34%}.meter{height:5px;border-radius:3px;background:#464b49;overflow:hidden}.meter div{height:100%;background:var(--green);transition:width .1s}
+nav{margin:14px 0;gap:4px;overflow:auto}nav button{flex:1;border:0;background:transparent;color:var(--mute);padding:10px 8px;white-space:nowrap}nav button.sel{background:#383d3d;color:#fff;box-shadow:inset 0 -3px var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box{background:var(--panel);padding:17px;border-radius:11px;border:1px solid var(--edge);min-width:0}.box+.box{margin:0}.span{grid-column:1/-1}.ctrl{display:block;min-width:0}.ctrl span{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:3px;color:#d4d9d4;font-size:14px}.ctrl output,.num{font:600 14px ui-monospace,monospace;color:var(--accent)}.ctrl select{width:100%;margin-top:5px}.ctrl+.ctrl{margin-top:12px}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;height:25px;margin:0;cursor:pointer;touch-action:none}.compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.compact .ctrl+.ctrl{margin-top:0}.envelope{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.envelope .ctrl+.ctrl{margin:0}
+svg{display:block;width:100%;height:auto}.switch{margin:0 0 12px;gap:6px}.switch button{flex:1;padding:7px 2px}.stats{gap:6px;color:var(--mute);font:12px ui-monospace,monospace;padding:12px 0 0}.stats strong{font-weight:500;color:var(--green)}
+footer{position:sticky;bottom:0;z-index:4;padding:12px 0 max(10px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid #444;margin-top:14px}.keyboard{display:flex;position:relative;height:clamp(115px,21vh,190px);margin-top:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.key{border-radius:4px 4px 6px 6px;min-height:0;padding:0;border:1px solid #141718;touch-action:none;box-shadow:inset 0 -6px #b8bbae;background:#f2f1e7;flex:1;position:relative;color:#383a36}.key.black{position:absolute;background:#202426;top:0;height:62%;box-shadow:inset 0 -6px #101212;z-index:1}.key small{position:absolute;bottom:10px;left:0;right:0;color:#555;font-size:11px}.key.play,.key.din{background:var(--accent);box-shadow:inset 0 -5px #bf512b}.key:active{transform:none}
+#panic{color:var(--accent)}#notice{position:fixed;top:10px;z-index:8;left:50%;transform:translateX(-50%);background:var(--green);color:#18211c;padding:12px 17px;border-radius:8px;box-shadow:0 4px 20px #0005}#notice:empty,[hidden]{display:none!important}.readout{font:16px ui-monospace,monospace;color:var(--green);background:#162321;border-radius:7px;padding:13px;margin:12px 0}.table{display:grid;gap:6px}.table .line{border-top:1px solid #424747;padding:6px 0}.table input{width:66px}.group select{flex:1}.group{flex-wrap:wrap}.file{width:100%;margin-top:12px}.sub{color:var(--mute);font-size:13px}#hint{font:12px monospace;color:var(--green)}
+@media(max-width:670px){body{padding:0 10px 5px}header{padding:12px 2px}.grid{grid-template-columns:1fr;gap:9px}.strip{padding:9px;gap:10px}.lcd{padding:6px 8px}.lcd select{font-size:17px}.lcd small{font-size:10px}.level{width:32%}.level span{font-size:12px}.level output{font-size:12px}nav{margin:8px 0;gap:1px}nav button{font-size:clamp(11px,3.3vw,14px);padding:9px 4px;flex:1 0 auto}.box{padding:13px}h2{margin-bottom:10px}#brand{display:none}.keyboard{height:clamp(96px,16vh,138px)}footer{margin-top:8px;padding-top:7px}.stats{font-size:11px}.switch button{font-size:13px}.group{gap:6px}.ctrl+.ctrl{margin-top:8px}#hint{display:none}.envelope{gap:7px}.envelope span{font-size:12px}.envelope output{font-size:12px}#notice{width:max-content;max-width:90%}}
+@media(max-height:520px){footer{position:static}.keyboard{height:112px}}
+dialog{background:var(--panel);color:var(--ink);border:1px solid #525958;border-radius:14px;width:min(470px,94vw);max-height:92dvh;overflow:auto;padding:20px}dialog::backdrop{background:#101112cc}dialog h2{margin:0}dialog a{display:block;color:var(--green);font:16px monospace;margin:10px 0}dialog label{display:block;margin:12px 0;font-size:14px;color:var(--mute)}dialog input{display:block;width:100%;margin:5px 0;background:#181b1c!important;color:var(--ink);padding:10px 12px!important;font:16px system-ui!important;border:1px solid #474d4d;border-radius:7px}dialog .group{margin-top:16px}#netMsg{color:var(--accent);font-size:14px}#wifi{color:var(--green)}@media(max-width:400px){header .group{gap:6px}header button{padding:7px 8px}header #link{font-size:10px}h1{font-size:20px}}
+html{--bg:#14171a;--panel:#20252a;--edge:#343c42;--ink:#f4f3ea;--mute:#a5b1b9;--green:#94efcd;--accent:#ffac6e;background:var(--bg)}
+body{max-width:1090px;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+header{padding:16px 1px}h1{font-size:25px;line-height:1;font-style:normal;letter-spacing:-1.6px}header h1 b{margin:0 2px}
+.mark{display:flex;align-items:center;gap:3px;height:26px}.mark i{width:3px;height:9px;background:var(--accent);border-radius:1px}.mark i:nth-child(2){height:18px}.mark i:nth-child(3){height:26px}.mark i:nth-child(4){height:16px}
+button,input[type=text],input[type=number],select{background:#2b3137;border:1px solid #444d54;border-radius:8px}button{font-size:14px;transition:background .12s,border .12s}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#sys{min-width:40px;padding:8px 10px}#sys svg{width:20px}#link{margin:0 4px}#panic{color:#ff997d;background:#332622;border-color:#69443a}
+.rack{display:grid;grid-template-columns:1.35fr .62fr 1.1fr;gap:24px;padding:14px;background:linear-gradient(180deg,#2c3339,#23282d);border:1px solid #41494f;box-shadow:inset 0 1px #ffffff0f,0 5px 16px #0001;align-items:center;border-radius:14px}
+.browser{display:flex;min-width:0;border-radius:8px;background:#a9e3ca;box-shadow:inset 0 2px 6px #25443344;overflow:hidden}
+.browser button{background:transparent;color:#132e27;border:none;border-radius:0;font:28px system-ui;min-width:42px}
+.browser button:hover{background:#baf1d9}
+#browse{border-inline:1px solid #19342733;flex:1;min-width:0;text-align:left;position:relative;padding:9px 35px 9px 14px}
+#browse small{display:block;color:#365945;font-size:11px;letter-spacing:1px}
+#browse span{display:block;font:800 22px/1.23 ui-monospace,monospace;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+#browse svg{position:absolute;width:20px;right:9px;top:calc(50% - 10px)}
+.outs{display:flex;align-items:stretch;gap:9px}
+.bus{flex:1;min-width:max-content;display:grid;grid-template-columns:10px auto;align-content:center;align-items:center;gap:3px 8px;padding:8px 14px;text-align:left;background:#181d20;font-size:14px;color:#dae0df}
+.bus i{height:8px;width:8px;border-radius:50%;background:#68757c}
+.bus span{display:block;grid-column:2;font:11px ui-monospace,monospace;color:var(--mute)}
+.bus[aria-checked=true]{border-color:#477668;background:#1a3531}.bus[aria-checked=true] i{background:var(--green);box-shadow:0 0 9px #57ffb390}
+.bus[aria-checked=true] span{color:var(--green)}
+.level{width:100%;padding-right:7px}.meter{margin:4px 0 0;height:4px;background:#15191c}.meter div{background:linear-gradient(90deg,#6feab6,#d5f17b);width:0}
+.stats{padding:8px 2px 0;justify-content:flex-start;gap:20px}
+#dsp{min-height:26px;padding:0;color:inherit;background:transparent;border:0;font:inherit}
+#rate{margin-left:auto}
+nav{margin:8px 0 12px;border-bottom:1px solid #454d55;gap:8px}nav button{font-size:15px;letter-spacing:.1px;border-radius:8px 8px 0 0}
+nav button.sel{background:#2c3237;box-shadow:inset 0 -3px var(--accent)}
+.box{padding:18px 20px;box-shadow:inset 0 1px #ffffff08}
+h2{font-size:15px;letter-spacing:.2px;color:var(--ink)}h3{margin:21px 0 6px;font-size:16px}
+.grid{gap:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.row h2{margin:0}
+.seg{display:flex;gap:3px;padding:3px;border-radius:8px;background:#151a1e}.seg button{border:0;min-height:30px;font-size:12px;padding:4px 9px;color:var(--mute);background:transparent}.seg button.sel{background:#324b46;color:var(--green)}
+.monitor{border-radius:7px;margin:12px 0 6px;position:relative;background:#101b1c;overflow:hidden;border:1px solid #314446}
+#scope{width:100%;height:130px;display:block}.axis{display:flex;justify-content:space-between;font:11px ui-monospace,monospace;color:#8fb4aa}
+.dials{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:6px 0;align-items:start}
+.dial{--color:var(--accent);display:grid;justify-items:center;min-width:0;user-select:none;touch-action:none;cursor:ns-resize;padding:3px 0;font:12px ui-monospace,monospace;color:#d9dedb}
+.dial.mod{--color:#92b8dc}
+.dial svg{width:100%;max-width:80px;overflow:visible}.dial .unit{font-family:system-ui,sans-serif;color:var(--mute);font-size:13px}
+.dial b{color:var(--color);font-size:15px;line-height:1.2}
+.dial:active .cap{fill:#4a535b}
+.legend{display:flex;align-items:center;gap:13px;color:var(--mute);font-size:12px;margin:10px 0 0}
+.legend span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--accent)}.legend span+span:before{background:#92b8dc}
+.linkbtn{background:transparent;color:var(--green);border:0;min-height:35px;padding:0 4px;font-size:13px}
+.fx{grid-template-columns:repeat(4,1fr)}.fx .dial svg{max-width:70px}
+#route{height:104px;width:100%;margin:2px auto}
+#env{touch-action:none;cursor:crosshair;margin:10px 0 12px;background:#111b20;border-radius:8px;max-height:210px}
+#env text{font:12px ui-monospace,monospace;fill:#d7e5df;pointer-events:none}
+.switch button{min-height:42px}.ctrl output{font-variant-numeric:tabular-nums}
+input[type=range]{height:28px}
+.envelope{gap:11px}.envelope .ctrl span{font-size:13px}
+.footerlabel{display:flex;gap:10px}footer{border-color:#475159;box-shadow:0 -10px 12px #11141640;padding-top:10px}.keyboard{height:clamp(100px,17vh,165px)}.key{border-radius:4px 4px 6px 6px}.key.play,.key.din{background:var(--green);box-shadow:inset 0 -5px #448f76}.key.black{background:linear-gradient(90deg,#0e1114,#282e34 16%,#20262b 85%,#090b0d)}
+#library{width:min(580px,95vw)}#search{width:100%;padding:13px 10px;background:#14181a;border-radius:8px;color:var(--ink);border:1px solid #47515a;margin:15px 0 10px;font-size:16px}
+.filter{display:flex;gap:6px;flex-wrap:wrap}.filter button{padding:5px 10px;min-height:34px;font-size:13px}
+#list{max-height:45vh;overflow-y:auto;min-height:120px;margin:14px 0;border-top:1px solid var(--edge)}
+#list button{display:flex;width:100%;min-height:48px;align-items:center;gap:15px;border:none;border-bottom:1px solid var(--edge);background:none;border-radius:0;font:600 16px ui-monospace,monospace;text-align:left}
+#list button.sel,#list button:hover{background:#253e3b;color:var(--green)}#list button small:last-child{margin-left:auto}
+dialog{max-height:90vh;overflow:auto}#otaFile{width:100%;margin:0 0 12px}#progress{width:100%;accent-color:var(--green)}#bench{font-size:13px;line-height:1.65;margin:12px 0}#bench table{width:100%;text-align:right;font:13px/1.9 monospace}#bench td{border-bottom:1px solid #434c53}#bench td:first-child,#bench th:first-child{text-align:left}
+@media(min-width:671px) and (max-width:930px){.rack{grid-template-columns:1.15fr .64fr 1fr;gap:10px}.bus{padding:7px}.dials{gap:2px}.box{padding:13px}.browser button{min-width:30px;padding:5px}#browse span{font-size:17px}#browse{padding-left:6px}}
+@media(max-width:670px){body{padding:0 10px 4px}.mark{display:none}header{padding:9px 1px}h1{font-size:20px}header .group{gap:6px}header button{padding:6px 9px;font-size:13px}#link{margin:0;font-size:10px}#sys{min-width:34px;padding:6px}#sys svg{width:18px}
+.rack{grid-template-columns:minmax(96px,.66fr) 1.34fr;gap:10px 12px;padding:10px}.browser{grid-column:1/-1}#browse{padding:6px 26px 6px 12px}#browse span{font-size:20px}.outs{gap:5px}.bus{padding:6px 9px;font-size:12px;gap:2px 5px}.level{padding:0}.stats{gap:11px;font-size:11px;padding-top:4px}#rate{font-size:10px}
+nav{margin:4px 0 9px;gap:2px}nav button{font-size:clamp(11px,3.3vw,14px);padding:8px 3px;letter-spacing:0}.grid{gap:9px}.box{padding:12px 13px}.seg button{padding:4px 7px}.monitor{margin-top:7px}#scope{height:93px}
+.dials{gap:4px;padding:2px 0}.dial{font-size:11px}.dial b{font-size:13px}.dial .unit{font-size:12px}.legend{margin-top:7px}.keyboard{height:clamp(100px,15vh,145px)}.envelope{gap:8px}
+footer{padding-top:7px}.ctrl output{font-size:13px}.ctrl+.ctrl{margin-top:8px}
+}
+@media(max-width:355px){.stats{gap:6px}.bus{padding:6px}.rack{gap:8px}#link{font-size:0}#link:before{content:'●';font-size:12px}.box{padding:10px}.dial .unit{font-size:11px}}
+
+@media(min-height:660px){.rack{position:sticky;top:0;z-index:5}html{scroll-padding-top:148px;scroll-padding-bottom:225px}}
+@media(min-height:521px) and (max-height:659px){.keyboard{height:88px}html{scroll-padding-bottom:160px}}
+#notice{pointer-events:none}
+#matches{color:var(--mute);font:11px monospace;margin-left:4px}
+#library .line{gap:4px}#library{padding:16px}
+#library #list{max-height:min(42vh,410px);overscroll-behavior:contain}
+.filter button{padding:5px 9px;font-size:12px}
+#system h3{margin:12px 0 8px}#system p{margin:9px 0}
+#otaBox{padding:12px;border:1px solid #475159;border-radius:10px;background:#171c20}
+#otaFile{font-size:13px}#otaFile::file-selector-button{padding:9px 10px;border:0;border-radius:6px;color:#dcf4ea;background:#39474a;margin-right:10px}
+#flash{width:100%}#otaState{color:var(--green);font:12px monospace;margin:10px 0}
+@media(max-width:365px){#library{padding:12px}#library .line button{font-size:12px;padding:4px 7px}#library h2{font-size:14px}}
+.remoteVol{display:flex;gap:8px}.remoteVol b{flex:1;background:#192627;color:var(--green);border:1px solid #42504c;border-radius:8px;padding:10px;text-align:center}
+.remoteVol small,.remoteList small{font-weight:400;color:var(--mute)}
+.remoteList summary{cursor:pointer;color:var(--green);padding:11px 0}
+.remoteList>div{max-height:30vh;overflow:auto;overscroll-behavior:contain}
+.remoteList [data-remote]{display:grid;grid-template-columns:42px 45px auto;align-items:center;padding:8px;border-top:1px solid var(--edge);font:14px monospace}
+.remoteList .chosen{color:var(--green);background:#253e3b}#remoteRead{font-size:13px}
+#rate{color:var(--green);font:inherit;background:transparent;border:0;padding:4px 1px;min-height:32px;white-space:nowrap}
+#rate:hover{text-decoration:underline}
+.audio24{border-block:1px solid var(--edge);margin-top:16px;padding:13px 0}
+.audio24 h3{margin:0}.audio24 small{font-size:11px}
+.audio24 label{display:block;font-size:13px;margin:12px 0 0}
+.audio24 select{margin-top:4px;width:100%;font-size:16px;color:var(--ink);height:44px}
+.audio24 .pair24{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.audio24 p{margin:7px 0;line-height:1.4}.audio24 #audioApply{width:100%;margin-top:5px}
+#audioMsg{color:var(--green);margin-bottom:0}
+#audioMsg.warn{color:var(--accent)}
+@media(max-width:390px){.stats{gap:6px;flex-wrap:wrap}#rate{font-size:11px}.audio24 .pair24{gap:7px}}
+#vault{width:min(590px,95vw);padding:16px}
+#vault .line{flex-wrap:nowrap}
+#vInfo{margin:14px 0 7px;font:12px monospace}
+.vSpace{height:5px;border-radius:4px;background:#101517;overflow:hidden}
+#vMeter{height:100%;background:var(--green)}
+.vToolbar{display:flex;gap:7px;margin:12px 0}
+.vToolbar button{flex:1;padding:9px 5px}
+#vault input:not([hidden]),#vault select{display:block;width:100%;margin:8px 0;min-height:42px}
+#vStatus{color:var(--green);overflow-wrap:anywhere;white-space:pre-line}
+#vStatus.warn{color:var(--accent)}
+#vForm{background:#151a1e;border-radius:10px;padding:8px 10px 1px}
+#vRows{max-height:min(41vh,395px);overflow-y:auto;overscroll-behavior:contain}
+.vEntry{border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:6px;padding:5px 0}
+.vEntry button{font-size:13px;padding:6px 9px}
+.vEntry .vOpen{flex:1;text-align:left;background:transparent;border:0;padding:7px 4px;overflow-wrap:anywhere;font-size:15px}
+.vOpen small{display:block;color:var(--green);font-size:11px;margin-top:3px}
+.vEntry .vOpen:hover{color:var(--accent)}
+.vEntry .vDelete{color:#ffb19a}
+#vSelected{overflow-wrap:anywhere;display:inline;margin-left:10px;font-size:14px}
+#vTip{margin-bottom:0}
+#vRows .sub{padding:10px 0}
+#library .group button{flex:1;padding:6px}
+@media(max-width:390px){#vault{padding:12px}.vEntry button{font-size:12px;padding:6px}.vToolbar button{font-size:13px}}
+.identity{flex-shrink:0;gap:11px}
+.identity img{display:block;border-radius:11px}
+.identity h1{font-size:26px;letter-spacing:-1.25px;white-space:nowrap}
+.identity h1 b{color:#c6ff49;margin:0}
+@media(max-width:720px){.identity #brand{display:none}.identity img{width:37px;height:37px;border-radius:9px}.identity h1{font-size:22px}}
+@media(max-width:530px){header{flex-wrap:wrap;gap:7px}header .identity{width:100%;gap:8px}header .identity #brand{display:inline;margin-left:auto}header .group:last-child{width:100%;justify-content:flex-end}header #link{margin-right:auto}.identity img{width:35px;height:35px}}
+@media(max-width:340px){header .identity #brand{font-size:9px}header .group:last-child{gap:4px}header button{padding:6px}}
+</style></head>
+<body>
+<header>
+ <div class="group identity"><img width="46" height="46" src="art/icon.jpg" alt=""><h1>Phasenwerk<b>³</b></h1><span id="brand" class="tag">STUDIO 2.7</span></div>
+ <div class="group"><span id="link" class="tag">Verbinde …</span><button id="wifi">WLAN</button><button id="sys" aria-label="System und Update" title="System und Update"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></svg></button><button id="panic">Panic</button></div>
+</header>
+<dialog id="library">
+ <div class="line"><h2>Klangbibliothek <small id="matches"></small></h2><button autofocus onclick="$('library').close()">Schließen</button></div>
+ <input id="search" type="search" aria-label="Klänge suchen" placeholder="Name, Nummer oder Kategorie" autocomplete="off">
+ <div class="filter" id="filters"></div><div id="list"></div>
+ <div class="group"><button class="primary" onclick="openVault()">Klangarchiv</button><button onclick="$('library').close();show(4)">Speichern &amp; SysEx</button></div>
+</dialog>
+<dialog id="vault" aria-labelledby="vaultTitle">
+ <div class="line"><h2 id="vaultTitle">Klangarchiv</h2><button id="vClose" autofocus>Schließen</button></div>
+ <div id="vOverview">
+  <div id="vInfo" class="sub">Speicher wird geprüft …</div>
+  <div class="vSpace"><div id="vMeter"></div></div>
+  <div class="vToolbar"><button class="primary" id="vUpload">SysEx importieren</button><button id="vSave">Speichern …</button></div>
+  <input hidden type="file" id="vFiles" multiple accept=".syx,.sysex,.bin">
+  <form hidden id="vForm">
+   <select id="vKind" aria-label="Inhalt"><option value="V">Aktueller Klang</option><option value="B">Aktive RAM-Bank</option></select>
+   <input type="text" id="vName" maxlength="56" aria-label="Name im Archiv" placeholder="Name im Archiv" required>
+   <div class="vToolbar"><button class="primary" type="submit">Im ESP sichern</button><button id="vCancel" type="button">Abbrechen</button></div>
+  </form>
+ </div>
+ <p id="vStatus" role="status" class="sub"></p>
+ <div id="vHead" hidden><button id="vBack">‹ Archiv</button><strong id="vSelected"></strong></div>
+ <input id="vQuery" type="search" autocomplete="off" placeholder="Bank oder Einzelklang suchen" aria-label="Im Archiv suchen">
+ <div id="vRows"></div>
+ <p class="sub" id="vTip">Der ESP behält die Dateien beim Ausschalten. Eine Bank antippen, um ihre Klänge auszuwählen.</p>
+</dialog>
+<dialog id="system">
+ <div class="line"><h2>System · 2.7</h2><button onclick="$('system').close()">Schließen</button></div>
+ <section class="audio24">
+  <div class="line"><h3>Audio</h3><small id="currentAudio">–</small></div>
+  <label>Modulprofil<select id="module24">
+   <option value="0">MAX98357A · Lautsprecher</option>
+   <option value="1">PCM5102A · Line-Out</option>
+  </select></label>
+  <div class="pair24">
+   <label>Abtastrate<select id="hz24"><option value="0">44,1 kHz</option><option value="1">48 kHz</option></select></label>
+   <label>Pegelabgleich<select id="gain24">
+    <option value="0">−12 dB</option><option value="1">−6 dB</option><option value="2">0 dB</option><option value="3">+6 dB</option><option value="4">+12 dB</option>
+   </select></label>
+  </div>
+  <p class="sub" id="audioHint"></p>
+  <p class="sub">Beide Profile nutzen dieselben I²S-Pins. Der Pegel gilt pro Modul. Beim Wechsel verstummen laufende Noten.</p>
+  <button class="primary" id="audioApply" disabled>Übernehmen</button>
+  <p class="sub" role="status" id="audioMsg"></p>
+ </section>
+ <h3>Firmware über WLAN</h3>
+ <div id="otaState"></div>
+ <div id="otaBox"><input type="file" id="otaFile" accept=".bin,application/octet-stream" aria-label="Firmware-Datei"><button class="primary" id="flash" disabled>Update installieren</button></div>
+ <progress hidden id="progress" max="100" value="0"></progress><p id="otaMsg" role="status"></p>
+ <p class="sub">Nur eine vertrauenswürdige Studio-BIN wählen. Eigene Klänge vorher sichern. Bis zum Neustart am Strom lassen.</p>
+ <h3>Stimmen testen</h3>
+ <p>Spielt intern 4, 8, 12 und 16 Stimmen mit dem aktuellen Klang. Der Lautsprecher bleibt dabei stumm. Eine gespielte Note beendet den Test.</p>
+ <div id="bench"></div><button id="startTest">Messung starten</button>
+</dialog>
+<dialog id="network" aria-label="WLAN">
+ <div class="line"><h2>WLAN · Phasenwerk³</h2><button id="closeNet">Schließen</button></div>
+ <div class="readout" id="netState" role="status">Suche Gerät …</div>
+ <div id="netInfo" hidden><p>Im Heimnetz erreichbar unter</p>
+  <a id="url" href="#"></a> <a id="mdns" href="http://phasenwerk3.local/">http://phasenwerk3.local/</a>
+  <p id="switchInfo"></p>
+ </div>
+ <p id="lanNote">Zum Ändern der WLAN-Daten im laufenden Betrieb BOOT mindestens 5 Sekunden halten, loslassen und mit Phasenwerk3-Setup verbinden. Dann http://192.168.4.1/ öffnen.</p>
+ <form id="setup" hidden method="post" autocomplete="off">
+  <p>Trage dein 2,4-GHz-Heimnetz mit WPA2 ein. Der Synth speichert die Daten, sobald die Verbindung steht.</p>
+  <label>WLAN-Name (SSID)<input id="ssid" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
+  <label>WLAN-Passwort<input type="password" id="password" autocomplete="new-password" minlength="8" maxlength="63" required></label>
+  <p class="sub">Im Heimnetz können andere Geräte in deinem lokalen Netz den Editor ohne zusätzliche Anmeldung bedienen.</p>
+  <div class="group"><button type="submit" class="primary" id="join">Verbinden</button><button type="button" id="forget">Netz vergessen</button></div>
+ </form>
+ <p id="netMsg" role="status"></p>
+</dialog>
+<div id="notice" role="status"></div>
+<div class="rack">
+ <div class="browser">
+ <button id="prev" aria-label="Voriger Klang">‹</button>
+ <button id="browse" aria-label="Klangbibliothek öffnen"><small id="bank">KLÄNGE</small><span id="patchName">– – –</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><button id="next" aria-label="Nächster Klang">›</button>
+ </div>
+ <select id="patch" hidden aria-label="Klang"></select>
+ <div class="outs">
+  <button id="speaker" class="bus" role="switch" aria-label="I²S-Ausgang" aria-checked="false" disabled><i></i>I²S<span>–</span></button>
+ </div>
+ <div class="level"><div id="vol"></div><div class="meter"><div id="peak"></div></div></div>
+</div>
+<div class="stats"><span>Stimmen <strong id="voices">–</strong></span><button id="dsp" title="Stimmen messen">DSP <strong id="load">–</strong></button><span id="midi">MIDI –</span><button id="rate" title="Audio einstellen" aria-label="Audio einstellen">–</button></div>
+<nav id="tabs"></nav><main id="panel"></main>
+<footer><div class="line"><div class="group"><button id="down" aria-label="Oktave tiefer">−</button><small id="oct"></small><button id="up" aria-label="Oktave höher">+</button></div><span id="hint">A W S E D F T G Z H U J K</span><button id="hold">Halten</button></div><div class="keyboard" id="keys"></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),routes=ROUTES_JSON;
+let state=null,ws,tab=0,op=0,base=48,hold=false,lastReply=0,noticeTimer,lastM=0,lastN=0,ccLearn=-1,bankSig='',pending=new Map();
+const remoteKeys=REMOTE_JSON;
+const noteLabel=n=>['C','Cis','D','Dis','E','F','Fis','G','Gis','A','Ais','H'][n%12]+(Math.floor(n/12)-1);
+function remoteTable(){
+ return '<details class="remoteList"><summary>Alle 41 Steuertasten</summary><div>'+remoteKeys.map(([note,id])=>'<div data-remote="'+note+'"><strong>'+noteLabel(note)+'</strong><small>'+note+'</small><span>'+nameAt(id)+'</span></div>').join('')+'</div></details>'
+}
+const extra=EXTRA_JSON;
+const factory=['S3 GLAS','NEON EP','SUB BASS','AIR PAD','COPPER','KALIMBA','ORGAN','SINUS'];
+const targets=['Modulation','Lautstärke','Expression','Sustain','Klangfarbe'];
+const names=['Studio','Operatoren','Modulation','MIDI','Speicher'];
+const msg={1:'Klang gespeichert',2:'Speicherplatz ist leer',3:'Speichern fehlgeschlagen',4:'Einzelklang geladen',5:'32 Klänge geladen',6:'Bank im RAM aktualisiert',7:'CC zugeordnet',11:'SysEx-Länge ungültig',12:'SysEx-Kopf ungültig',13:'Ungültiges Datenbyte',14:'Prüfsumme falsch',15:'Reservebits gesetzt',16:'Parameter außerhalb des Bereichs'};
+function toast(t){$('notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',2500)}
+function send(...data){if(ws?.readyState===1)ws.send(new Uint8Array(data))}
+const localSetup=location.hostname==='192.168.4.1';
+let netBusy=false,prevStatus=-1;
+$('wifi').onclick=()=>{release();$('network').showModal();refreshNetwork()};
+$('closeNet').onclick=()=>$('network').close();
+$('network').onclose=()=>{$('password').value=''};
+function refreshNetwork(){
+ const b=state;
+ if(!b||b.length<610)return;
+ const f=b[604],code=f&7,ip=[...b.slice(606,610)].join('.'),direct=localSetup&&!!(f&8);
+ const texts=['Nur Synth-WLAN','Verbindung läuft …','Heimnetz verbunden','Keine Verbindung. WLAN-Name und Passwort prüfen.','Heimnetz nicht erreichbar. Neuer Versuch folgt.','Speichern fehlgeschlagen.'];
+ $('netState').textContent=texts[code]||'Status unbekannt';
+ $('lanNote').hidden=direct;$('setup').hidden=!direct;
+ $('netInfo').hidden=code!==2;
+ $('join').disabled=netBusy||code===1;
+ $('forget').disabled=netBusy||code===1;
+ $('forget').hidden=!(f&16);
+ $('url').href='http://'+ip+'/';$('url').textContent='http://'+ip+'/';
+ $('mdns').hidden=!(f&32);
+ $('switchInfo').textContent=direct?'Jetzt zum Heim-WLAN wechseln und dort eine der Adressen öffnen. Das Setup-WLAN endet in '+b[605]+' s.':'Der Editor ist über das Heimnetz verbunden.';
+ if(prevStatus!==code&&!netBusy){$('netMsg').textContent='';prevStatus=code}
+}
+async function setNetwork(data){
+ if(netBusy||!localSetup)return;
+ netBusy=true;refreshNetwork();$('netMsg').textContent='Übertrage Einstellung …';
+ try{
+  const result=await fetch('/network',{method:'POST',headers:{'X-Phasenwerk3-Setup':'local','Content-Type':'application/octet-stream'},cache:'no-store',body:data});
+  if(!result.ok)throw Error();
+  $('netMsg').textContent=data.length===1?'Netz wird entfernt.':'Verbindung wird geprüft. Das Setup-WLAN kann kurz unterbrechen.';
+  $('password').value='';
+ }catch(e){$('netMsg').textContent='Keine Bestätigung. Setup-WLAN prüfen und erneut verbinden.'}
+ finally{data.fill(0);netBusy=false;refreshNetwork()}
+}
+$('setup').onsubmit=e=>{
+ e.preventDefault();
+ const en=new TextEncoder(),s=en.encode($('ssid').value),pw=en.encode($('password').value);
+ if(s.length<1||s.length>32||pw.length<8||pw.length>63){
+  $('netMsg').textContent='SSID muss 1–32 Byte, das Passwort 8–63 Byte lang sein.';return
+ }
+ const data=new Uint8Array(1+s.length+pw.length);data[0]=s.length;data.set(s,1);data.set(pw,1+s.length);pw.fill(0);setNetwork(data)
+};
+$('forget').onclick=()=>{if(confirm('Gespeichertes Heimnetz vom Synth entfernen?'))setNetwork(new Uint8Array([0]))};
+
+function bind(){
+ ws=new WebSocket('ws://'+location.host+'/ws');ws.binaryType='arraybuffer';
+ ws.onopen=()=>{lastReply=Date.now();send(0,0,0)};
+ ws.onmessage=e=>{
+ let b=new Uint8Array(e.data);lastReply=Date.now();
+ if(b[0]===240){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b]));a.download=(b.length>163?'Phasenwerk3-Bank':text(177).replace(/[^a-z0-9_-]/gi,'_')||'Phasenwerk3')+'.syx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
+ if(b[0]!==170||b.length<632)return;
+ if(!state){lastN=b[14];lastM=b[9]}
+ else if(b[1]!==state[1]||b[14]!==lastN&&[1,4,5].includes(b[15])){
+  if($('label'))delete $('label').dataset.changed;
+  pending.clear();release();
+ }
+ const controlChange=state&&b[628]!==state[628];
+ if(controlChange)pending.delete(3);
+ if(state)for(let [i,t] of pending){if(t<Date.now())pending.delete(i);else if(typeof i==='number')b[i]=state[i]}
+ state=b;
+ if(controlChange)toast(noteLabel(b[629])+' · '+([41,72].includes(b[629])?'Pegel '+b[3]:text(177)));
+ $('link').textContent=(b[31]&1)?'● Online':'Audio-Fehler';$('link').className=(b[31]&1)?'tag up':'tag';
+ if(b[14]!==lastN&&b[15]===5&&!vault.open)vLastBank='';
+ if(b[14]!==lastN){toast(msg[b[15]]||'Aktion fehlgeschlagen');lastN=b[14]}
+ if(b[9]!==lastM){lastM=b[9];$('midi').style.color='#ffac6e';setTimeout(()=>$('midi').style.color='',220)}
+ sync();
+ };
+ ws.onclose=()=>{release();pending.clear();
+ for(const button of document.querySelectorAll('.bus')){button.setAttribute('aria-checked','false');button.querySelector('span').textContent='–'}
+ $('rate').textContent='–';audioWait=null;$('audioApply').disabled=true;$('audioMsg').textContent='Verbindung getrennt.';$('speaker').disabled=true;$('link').textContent='● Offline';$('link').className='tag';setTimeout(bind,1000)}
+}
+setInterval(()=>{if(!flashing&&ws?.readyState===1){if(Date.now()-lastReply>3000)ws.close();else if(ws.bufferedAmount<2000)send(0,tab===0&&!document.hidden&&!document.querySelector('dialog[open]')?1:0,0)}},115);
+function text(pos){return String.fromCharCode(...state.slice(pos,pos+10)).replace(/[^ -~]/g,'·').trim()}
+function ctl(label,i,max,opts=null,min=0){
+ const attr='data-index="'+i+'" aria-label="'+label+'"';
+ const inner=opts?'<select '+attr+'>'+opts.map((a,j)=>'<option value="'+(j+min)+'">'+a+'</option>').join('')+'</select>':'<input type="range" min="'+min+'" max="'+max+'" '+attr+'>';
+ return '<label class="ctrl"><span>'+label+'<output></output></span>'+inner+'</label>'
+}
+const par=(s,i,m=99,o=null)=>ctl(s,32+i,m,o),glob=(s,i,m,o)=>par(s,126+i,m,o);
+const box=(title,body,wide=false)=>'<section class="box '+(wide?'span':'')+'"><h2>'+title+'</h2>'+body+'</section>';
+const dual=html=>'<div class="compact">'+html+'</div>';
+function env(start){return '<svg id="env" aria-label="Hüllkurve bearbeiten" viewBox="0 0 380 148" preserveAspectRatio="none"></svg><div class="sub" style="margin-bottom:13px">Punkt ziehen · nach links schneller, nach oben höher</div><div class="envelope">'+Array.from({length:8},(_,j)=>par((j<4?'R':'L')+(j%4+1),start+j)).join('')+'</div>'}
+function show(k){
+ tab=k;$('tabs').innerHTML=names.map((n,j)=>'<button class="'+(j===k?'sel':'')+'" onclick="show('+j+')">'+n+'</button>').join('');
+ let html='',pre='';
+ if(k===0){
+ html=studio();
+ }else if(k===1){
+ pre='<div class="switch">'+Array.from({length:6},(_,i)=>'<button class="'+(op===i?'sel':'')+'" onclick="op='+i+';show(1)">OP '+(i+1)+'</button>').join('')+'</div>';
+ const o=(s,j,m,opts)=>par(s,op*21+j,m,opts),curve=['− LIN','− EXP','+ EXP','+ LIN'];
+ html=box('OP '+(op+1)+' · Oszillator',o('Ausgangspegel',16)+o('Modus',17,1,['Ratio','Fixed'])+dual(o('Grob',18,31)+o('Fein',19)+o('Detune',20,14)+o('Velocity',15,7))+'<p id="ratio" class="num"></p>')+
+ box('Hüllkurve',env(op*21)+'<p class="sub">R1–R4 steuern die Geschwindigkeit, L1–L4 die Zielpegel. Beim Loslassen beginnt Phase 4.</p>')+
+ box('Tastaturskalierung',dual(o('Breakpoint',8)+o('Rate Scaling',13,7)+o('Tiefe links',9)+o('Tiefe rechts',10)+o('Kurve links',11,3,curve)+o('Kurve rechts',12,3,curve)+o('AM-Empfindlichkeit',14,3)),true);
+ }else if(k===2){
+ html=box('LFO',dual(glob('Wellenform',16,5,['Dreieck','Säge ab','Säge auf','Rechteck','Sinus','Zufall'])+glob('Tastensync',15,1,['Frei','Neustart'])+glob('Tempo',11)+glob('Verzögerung',12)+glob('Pitch-Tiefe',13)+glob('AM-Tiefe',14)+glob('Pitch-Sens.',17,7)))+
+ box('Pitch-Hüllkurve',env(126)+'<p>50 entspricht der Grundtonhöhe. Bei LFO-Amplitudenmodulation auch die AM-Empfindlichkeit am Operator einstellen.</p>');
+ }else if(k===3){
+ html=box('DIN MIDI · GPIO 7',ctl('Spielkanal',8,15,Array.from({length:16},(_,i)=>'Kanal '+(i+1)))+'<div class="readout" id="rx"></div><div id="tele" class="sub"></div><p>Pitchbend ±2 Halbtöne. NRPN auf Kanal 2 ist aktiv, solange der Spielkanal ein anderer ist.</p><h3>Kanal 2 · Steuertasten</h3><div class="remoteVol"><b>F2 <small>41</small> &nbsp;−5</b><b>C5 <small>72</small> &nbsp;+5</b></div><p class="sub">Weiße Tasten ab G2 wählen die Werksklänge. Nach H4 geht es bei D5 weiter. Belegte Tasten auf Kanal 2 bleiben stumm. Vor einem Klangwechsel Änderungen speichern.</p><div id="remoteRead" class="readout"></div>'+remoteTable())+
+ box('Controller','<div class="table">'+targets.map((s,i)=>'<div class="line"><span class="grow">'+s+'</span><input aria-label="CC '+s+'" type="number" id="cc'+i+'" min="0" max="119" onchange="send(13,'+i+',Math.max(0,Math.min(119,Number(this.value))))"><button id="learn'+i+'" onclick="send(12,ccLearn==='+i+'?255:'+i+',0)">Learn</button></div>').join('')+'</div><p class="sub">Learn drücken und einen Controller bewegen. Zuordnungen gelten bis zum Neustart.</p>');
+ }else{
+ html=box('Klangarchiv auf dem ESP','<div class="group"><button class="primary" onclick="openVault()">Archiv öffnen</button><button onclick="openVault(&quot;V&quot;)">Klang sichern</button><button id="archiveBank" onclick="openVault(&quot;B&quot;)">Bank sichern</button></div><p class="sub">Beliebig viele Banken und Einzelklänge bis der Flash voll ist. Mehrere SysEx-Dateien im Archiv zusammen importieren.</p>',true)+
+ box('Schnellzugriff', '<div class="group"><input id="label" aria-label="Klangname" class="grow" type="text" maxlength="10" placeholder="Klangname"><button onclick="rename()">Benennen</button></div><div class="group" style="margin-top:12px"><select id="slot" aria-label="Speicherziel"></select><button class="primary" onclick="save()">Speichern</button></div><p>U1 bis U8 bleiben über MIDI direkt anwählbar. Im Archiv ist Platz für weitere Klänge.</p>')+
+ box('DX7 SysEx · RAM','<div class="group"><button onclick="send(15,0,0)">Klang exportieren</button><button onclick="$(\'file\').click()">In RAM laden</button></div><input hidden type="file" id="file" accept=".syx,.sysex,.bin" onchange="upload(this)"><p>Einzelklang (163 Byte) oder Bank (4104 Byte). Dauerhaft speichern mit „Bank sichern“.</p><div id="banktools" class="group" style="margin-top:12px"><button id="replace" onclick="send(11,0,0)">In Bank übernehmen</button><button onclick="send(15,1,0)">Bank exportieren</button></div>');
+ }
+ $('panel').innerHTML=pre+'<div class="grid">'+html+'</div>';bankSig='';if(k===0){dials();mode(displayMode)}if($('env'))envelopeEditor();if(state)sync()
+}
+function rename(){let name=$('label').value.replace(/[^ -~]/g,' ').padEnd(10,' ').slice(0,10);send(16,...Array.from(name,c=>c.charCodeAt(0)));pending.set('name',Date.now()+450)}
+function save(){if(!state)return;const i=+$('slot').value;if(!(state[187]&(1<<i))||confirm('Eigenen Platz '+(i+1)+' überschreiben?')){rename();send(9,i,0)}}
+async function upload(el){let file=el.files[0];el.value='';if(!file||!state)return;if(![163,4104].includes(file.size))return toast('Nur 163 oder 4104 Byte');if((state[2]||file.size===4104&&state[16])&&!confirm('Bisherige Änderungen oder die Bank im RAM ersetzen?'))return;
+ const b=new Uint8Array(await file.arrayBuffer());if(b[0]!==240||b[b.length-1]!==247)return toast('Keine SysEx-Datei');ws.send(b)}
+const vault=$('vault'),vText=new TextEncoder(),vRead=new TextDecoder();
+let vBusy=false,vLoaded=false,vFiles=[],vBank=null,vFilter='',vSounds=[],vLastBank='';
+function vMsg(s,warn=false){
+ $('vStatus').textContent=s;$('vStatus').classList.toggle('warn',warn)
+}
+async function vReq(code,name='',data=new Uint8Array()){
+ const key=vText.encode(name);
+ if(key.length>56||/[\\/\x00-\x1f\x7f]/.test(name)||name.startsWith('.')||name!==name.trim()||(!name&&code!=='L'))
+  throw Error('Name mit 1–56 Byte ohne Schrägstriche oder führenden Punkt wählen.');
+ const body=new Uint8Array(2+key.length+data.length);
+ body[0]=code.charCodeAt(0);body[1]=key.length;body.set(key,2);body.set(data,key.length+2);
+ const res=await fetch('/archive',{method:'POST',headers:{'X-Phasenwerk3-Archive':'studio','Content-Type':'application/octet-stream'},cache:'no-store',body});
+ if(!res.ok){const e=Error((await res.text())||'Archiv nicht erreichbar.');e.code=res.status;throw e}
+ return new Uint8Array(await res.arrayBuffer())
+}
+async function vWork(fn){
+ if(vBusy)return;
+ vBusy=true;
+ vault.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);
+ try{await fn()}catch(err){vMsg(err.message||'Keine Antwort vom ESP.',true)}
+ finally{
+  vBusy=false;
+  vault.querySelectorAll('button,input,select').forEach(el=>el.disabled=false);
+  $('vSave').disabled=$('vUpload').disabled=!vLoaded
+ }
+}
+vault.addEventListener('cancel',e=>{if(vBusy)e.preventDefault()});
+$('vClose').onclick=()=>vault.close();
+function vBtn(text,action,style=''){
+ const e=document.createElement('button');e.type='button';e.textContent=text;e.className=style;e.onclick=action;return e
+}
+function vShow(){
+ const rows=$('vRows'),q=$('vQuery').value.toLowerCase().trim();
+ rows.replaceChildren();
+ $('vHead').hidden=!vBank;$('vOverview').hidden=!!vBank;
+ $('vQuery').placeholder=vBank?'Klang oder Nummer suchen':'Bank oder Einzelklang suchen';
+ $('vTip').textContent=vBank?'Mit einem Tipp lädst du die Bank und spielst den gewählten Klang.':'Der ESP behält die Dateien beim Ausschalten. Eine Bank antippen, um ihre Klänge auszuwählen.';
+ const list=vBank?vSounds:vFiles;
+ list.forEach(item=>{
+  if(!item.name.toLowerCase().includes(q))return;
+  const row=document.createElement('div');row.className='vEntry';
+  const open=vBtn(item.name,()=>vWork(()=>vBank?vLoad(vBank,item.index):item.size===4104?vPreview(item):vLoad(item,0)),'vOpen');
+  row.append(open);
+  if(!vBank){
+   const meta=document.createElement('small');meta.textContent=item.size===4104?'Bank · 32 Klänge':'Einzelklang';open.append(meta);
+   const get=vBtn('Export',()=>vWork(async()=>{
+    const bytes=await vReq('X',item.name),a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));a.download=item.name+'.syx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    vMsg('Export angefordert · '+item.name);
+   }));
+   const del=vBtn('Löschen',()=>vWork(async()=>{
+    if(!confirm('„'+item.name+'“ dauerhaft aus dem ESP-Archiv löschen?'))return;
+    await vReq('D',item.name);await vRefresh();vMsg('Gelöscht · '+item.name)
+   }),'vDelete');
+   get.setAttribute('aria-label',item.name+' exportieren');del.setAttribute('aria-label',item.name+' löschen');row.append(get,del)
+  }
+  rows.append(row)
+ });
+ if(!rows.childElementCount){
+  const empty=document.createElement('p');empty.className='sub';
+  empty.textContent=q?'Keine Treffer.':'Noch keine Dateien. Mehrere SysEx-Dateien zusammen importieren oder den aktuellen Klang speichern.';
+  rows.append(empty)
+ }
+ rows.scrollTop=0
+}
+async function vRefresh(){
+ const lines=vRead.decode(await vReq('L')).trimEnd().split('\n'),[total,used]=lines.shift().split('\t').map(Number);
+ vFiles=lines.filter(Boolean).map(s=>{const [size,name]=s.split('\t');return {size:+size,name}}).sort((a,b)=>a.name.localeCompare(b.name,'de',{numeric:true}));
+ const n=vFiles.filter(x=>x.size===4104).length;
+ $('vInfo').textContent=n+(n===1?' Bank':' Banken')+' · '+(vFiles.length-n)+' einzeln · '+Math.max(0,Math.floor((total-used)/1024))+' KiB frei';
+ $('vMeter').style.width=Math.min(100,100*used/(total||1))+'%';
+ vLoaded=true;vShow()
+}
+function vSaveForm(kind){
+ $('vForm').hidden=false;
+ $('vKind').options[1].disabled=!state?.[16];
+ $('vKind').value=kind==='B'&&state?.[16]?'B':'V';
+ $('vName').value=$('vKind').value==='B'?vLastBank:(state?text(177):'')
+}
+function openVault(kind=''){
+ if(!state||vBusy)return;
+ release();if($('library').open)$('library').close();
+ vBank=null;vLoaded=false;vFiles=[];$('vForm').hidden=true;$('vQuery').value='';$('vInfo').textContent='Speicher wird geprüft …';
+ $('vHead').hidden=true;$('vOverview').hidden=false;$('vRows').replaceChildren();vMsg('');
+ vault.showModal();vault.scrollTop=0;
+ vWork(async()=>{await vRefresh();if(kind)vSaveForm(kind)})
+}
+async function vPreview(item){
+ const raw=await vReq('X',item.name);
+ if(raw.length!==4104)throw Error('Bank nicht lesbar.');
+ vBank=item;vFilter=$('vQuery').value;$('vQuery').value='';
+ vSounds=Array.from({length:32},(_,i)=>{
+  const off=6+i*128+118;
+  return {index:i,name:'B'+String(i+1).padStart(2,'0')+' · '+(String.fromCharCode(...raw.slice(off,off+10)).replace(/[^ -~]/g,'·').trim()||'Ohne Namen')}
+ });
+ $('vSelected').textContent=item.name;vMsg('');vShow();vault.scrollTop=0
+}
+async function vLoad(item,i){
+ if(!state)return;
+ if((state[2]||item.size===4104&&state[16])&&!confirm('„'+item.name+'“ laden? Ungesicherte Änderungen oder die bisherige RAM-Bank können dabei verloren gehen.'))return;
+ release();pending.clear();
+ await vReq('O',item.name,Uint8Array.of(i));
+ if(item.size===4104)vLastBank=item.name;
+ if($('label'))delete $('label').dataset.changed;
+ vault.close();bankSig='';send(0,0,0);show(0);toast('Geladen · '+item.name)
+}
+$('vBack').onclick=()=>{vBank=null;$('vQuery').value=vFilter;vMsg('');vShow()};
+$('vQuery').oninput=vShow;
+$('vSave').onclick=()=>vSaveForm('V');
+$('vCancel').onclick=()=>$('vForm').hidden=true;
+$('vKind').onchange=()=>vSaveForm($('vKind').value);
+$('vForm').onsubmit=e=>{
+ e.preventDefault();
+ const kind=$('vKind').value,name=$('vName').value.trim();
+ if(kind==='B'&&state[2]&&state[1]>=16&&state[1]<48){
+  vMsg('Erst im Speicher „In Bank übernehmen“ wählen, damit deine Änderungen enthalten sind.',true);return
+ }
+ vWork(async()=>{
+  try{await vReq(kind,name)}catch(e){
+   if(e.code!==409)throw e;
+   if(!confirm('„'+name+'“ im Archiv überschreiben?'))return;
+   await vReq(kind.toLowerCase(),name)
+  }
+  if(kind==='B')vLastBank=name;
+  $('vForm').hidden=true;$('vQuery').value='';await vRefresh();vMsg('Im ESP gespeichert · '+name)
+ })
+};
+$('vUpload').onclick=()=>$('vFiles').click();
+function vNameFor(file,n,m){
+ let base=file.replace(/\.[^.]*$/,'').replace(/[\/\\\x00-\x1f\x7f]/g,'-').trim().replace(/^\.+/,'').trim()||'Import';
+ const tag=m>1?' '+String(n+1).padStart(2,'0'):'';
+ let out='';for(const ch of base){if(vText.encode(out+ch+tag).length>56)break;out+=ch}
+ return (out+tag).trim()
+}
+function vSplit(raw){
+ const chunks=[];
+ for(let pos=0;pos<raw.length;){
+  const len=raw[pos+3]===9?4104:163;
+  if(raw[pos]!==240||raw[pos+1]!==67||raw[pos+len-1]!==247)throw Error('DX7-SysEx erwartet.');
+  chunks.push(raw.subarray(pos,pos+len));pos+=len
+ }
+ if(!chunks.length)throw Error('Leere Datei.');
+ return chunks
+}
+$('vFiles').onchange=e=>{
+ const files=Array.from(e.target.files);e.target.value='';if(!files.length)return;
+ vWork(async()=>{
+  let ok=0,bad=0,first='',full=false;
+  function failed(file,err){bad++;if(!first)first=file+' · '+err.message}
+  for(const f of files){
+   if(full)break;
+   try{
+    const parts=vSplit(new Uint8Array(await f.arrayBuffer()));
+    for(let i=0;i<parts.length;i++){
+     const name=vNameFor(f.name,i,parts.length);
+     vMsg('Importiere '+name+' …');
+     try{await vReq('U',name,parts[i]);ok++}
+     catch(err){failed(name,err);if(err.code===507){full=true;break}}
+    }
+   }catch(err){failed(f.name,err)}
+  }
+  $('vQuery').value='';await vRefresh();
+  vMsg(ok+' gespeichert'+(bad?' · '+bad+' übersprungen\n'+first:'')+(full?'\nImport gestoppt. Freien Speicher prüfen.':''),!!bad)
+ })
+};
+
+function nameAt(i){return i>=50?extra[i-50][0]:i===49?'AIR SOFT':i<8?factory[i]:i<16?text(188+10*(i-8)):i<48?text(268+(i-16)*10):text(177)}
+function sync(){
+ refreshNetwork();
+ const b=state;
+ for(let j=base;j<=base+24;j++)$('key'+j)?.classList.toggle('din',!!(b[588+(j>>3)]&(1<<(j&7))));
+ $('voices').textContent=b[27]+' / '+b[4];$('load').textContent=b[28]+' %';$('load').style.color=b[28]>85?'#ffac6e':'';
+ $('peak').style.width=Math.min(100,b[29]*.55)+'%';
+ $('midi').textContent=(b[31]&2)?'MIDI '+(b[8]+1):'RX Fehler';
+ $('bank').textContent=(((b[1]<8||b[1]>=49)?'WERK':b[1]<16?'EIGEN':b[1]<48?'BANK':'IMPORT')+'  ·  ALG '+String(b[166]+1).padStart(2,'0')+(b[2]?'  *':''));
+ $('patchName').textContent=text(177)||'Ohne Namen';
+ $('speaker').disabled=false;soundStatus(b);systemStatus(b);
+ document.querySelectorAll('.dial').forEach(paintDial);
+ const sig=[b[1],b[16],...b.slice(177,588)].join(',');
+ if(sig!==bankSig){
+ bankSig=sig;const select=$('patch');select.innerHTML='';
+ for(let i of [...remoteKeys.map(pair=>pair[1]),...Array.from({length:41},(_,k)=>8+k)]){
+ if(i>=8&&i<16&&!(b[187]&(1<<(i-8)))||i>=16&&i<48&&!b[16]||i===48&&b[1]!==48)continue;
+ select.add(new Option(labelAt(i)+' '+nameAt(i),i))}
+ if($('slot')){let s=$('slot'),old=s.value;s.innerHTML='';for(let i=0;i<8;i++)s.add(new Option('U'+(i+1)+' · '+((b[187]&(1<<i))?nameAt(i+8):'frei'),i));s.value=old||'0'}
+ }
+ if($('patch').value!=b[1]&&document.activeElement!==$('patch'))$('patch').value=b[1];
+ if($('label')){
+ if(document.activeElement!==$('label')&&!(pending.get('name')>Date.now())&&!$('label').dataset.changed)$('label').value=text(177);
+ $('label').oninput=()=>{$('label').dataset.changed=1};
+ $('archiveBank').disabled=!b[16];$('banktools').hidden=!b[16];$('replace').disabled=b[1]<16||b[1]>=48;
+ }
+ document.querySelectorAll('[data-index]').forEach(x=>{let i=+x.dataset.index;if(pending.get(i)>Date.now()||x.matches(':active'))return;x.value=b[i];readout(x)});
+ if($('route'))drawRoutes(b[166]);if($('env'))drawEnv(tab===1?op*21:126);
+ if($('ratio')){let i=32+op*21;$('ratio').textContent=b[i+17]?Math.pow(10,b[i+18]%4+b[i+19]/100).toFixed(2)+' Hz':'× '+((b[i+18]||.5)*(1+b[i+19]/100)).toFixed(3)}
+ if($('rx')){
+ const last=b[629],pair=remoteKeys.find(entry=>entry[0]===last);
+ $('remoteRead').textContent=last?'Zuletzt · '+noteLabel(last)+' ('+last+') · '+(pair?nameAt(pair[1]):last===41?'Leiser':'Lauter'):'Warte auf Steuertaste …';
+ document.querySelectorAll('[data-remote]').forEach((el,i)=>el.classList.toggle('chosen',remoteKeys[i][1]===b[1]));
+ const t=b[10],kind=['Note Off','Note On','Druck','CC','Programm','Druck','Pitchbend'][(t>>4)-8];
+ $('rx').textContent=t?'Kanal '+((t&15)+1)+' · '+(t>>4===9&&!b[12]?'Note Off':kind)+' · '+b[11]+' / '+b[12]:'Warte auf MIDI …';
+ $('tele').textContent='Clock '+b[13]+' · Bend '+(b[19]-64)+' · Mod '+b[20]+' · Expression '+b[21]+' · DSP-Fehler '+b[30];
+ ccLearn=b[17]-1;targets.forEach((s,i)=>{const a=$('cc'+i),l=$('learn'+i);if(document.activeElement!==a)a.value=b[22+i];l.textContent=ccLearn===i?'Abbruch':'Learn';l.classList.toggle('sel',ccLearn===i)})
+ }
+}
+function readout(x){let i=+x.dataset.index,y=+x.value;x.parentElement.querySelector('output').textContent=x.tagName==='SELECT'?'':i===166?y+1:i===176?y-24:i>=32&&i<158&&(i-32)%21===20?y-7:i===18?y-64:y}
+document.addEventListener('input',e=>{let x=e.target;if(x.dataset.index===undefined)return;let i=+x.dataset.index,y=+x.value;readout(x);update(i,y);if($('env')&&state)drawEnv(tab===1?op*21:126)});
+function drawRoutes(index){
+ let svg=$('route');if(svg.dataset.r==index)return;svg.dataset.r=index;
+ const [ins,car,into,from]=routes[index],depth=Array(6).fill(0);
+ for(let i=0;i<6;i++)for(let j of ins[i])depth[j]=Math.max(depth[j],depth[i]+1);
+ let height=Math.max(...depth);let pos=depth.map((d,i)=>{const group=depth.map((a,j)=>a===d?j:-1).filter(j=>j>=0);return [((group.indexOf(i)+.5)*302/group.length+20),height===0?68:104-d*(height===1?52:height===2?37:78/height)]});
+ let edges='',nodes='';
+ pos.forEach(([x,y],i)=>{
+ for(let j of ins[i])edges+='<path d="M'+pos[j].join(' ')+' L'+x+' '+y+'" stroke="#b3bfbc" stroke-width="1.5"/>';
+ if(car.includes(i))edges+='<path d="M'+x+' '+y+' V116" stroke="#ff8150"/>';
+ nodes+='<rect x="'+(x-14)+'" y="'+(y-10)+'" rx="4" width="28" height="20" fill="'+(car.includes(i)?'#ffac6e':'#92b8dc')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#171c1b">'+(i+1)+'</text>';
+ });
+ let [x,y]=pos[into],[u,v]=pos[from];
+ svg.innerHTML=edges+'<path d="M'+(u+14)+' '+v+' h9 V'+(y-14)+' H'+x+' v6" fill="none" stroke="#b0e1ad" stroke-width="2"/>'+nodes;
+}
+const opLabels=['OP 1','OP 2','OP 3','OP 4','OP 5','OP 6'];
+function dial(label,i,max=99){
+ return '<div class="dial" role="slider" tabindex="0" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+max+'" data-dial="'+i+'"><span class="unit">'+label+'</span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 51 A27 27 0 1 1 51 51" fill="none" stroke="#0f1215" stroke-width="4" stroke-linecap="round"/><path class="arc" d="M13 51 A27 27 0 1 1 51 51" pathLength="100" fill="none" stroke="var(--color)" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="33" r="22.5" fill="#101214"/><circle class="cap" cx="32" cy="31" r="20" fill="#333b41" stroke="#535d64"/><path class="tick" d="M32 14V23" stroke="var(--color)" stroke-width="3" stroke-linecap="round"/></svg><b>–</b></div>'
+}
+function studio(){
+ return '<section class="box"><div class="row"><h2>Signal</h2><div class="seg"><button id="scopeMode" onclick="mode(0)">Oszilloskop</button><button id="fftMode" onclick="mode(1)">Spektrum</button></div></div><div class="monitor"><canvas id="scope" aria-label="Live-Signal vor den Ausgangsschaltern"></canvas></div><div class="axis"><span id="axisX"></span><span id="reading"></span></div></section>'+
+ '<section class="box"><div class="row"><h2>Operatorpegel</h2><button class="linkbtn" onclick="show(1)">Bearbeiten →</button></div><div class="dials">'+opLabels.map((s,i)=>dial(s,48+21*i)).join('')+'</div><div class="legend"><span>Träger</span><span>Modulator</span></div></section>'+
+ box('Algorithmus',dual(glob('Routing',8,31)+glob('Feedback',9,7))+'<svg id="route" viewBox="0 0 352 132"></svg>')+
+ box('Spielweise & Effekte','<div class="dials fx">'+dial('Farbe',18,127)+dial('Chorus',5,100)+dial('Delay',6,100)+dial('Hall',7,100)+'</div>'+dual(ctl('Stimmen',4,16,null,1)+glob('Transpose',18,48)))+
+ '<div class="span">'+glob('Oszillator-Sync',10,1,['Frei','Neustart'])+'</div>'
+}
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+function update(i,y){
+ if(!state)return;
+ pending.set(i,Date.now()+320);state[i]=y;
+ if(i>=32){send(4,i-32,y);state[2]=1}
+ else if(i>=5&&i<=7)send(7,i-5,y);else send(({3:5,4:6,8:8,18:14})[i],y,0)
+}
+function paintDial(d){
+ let i=+d.dataset.dial,v=state[i],pct=100*v/+d.getAttribute('aria-valuemax');
+ if(i>=48)d.classList.toggle('mod',!routes[state[166]][1].includes((i-48)/21));
+ if(d.getAttribute('aria-valuenow')==v)return;
+ d.setAttribute('aria-valuenow',v);d.querySelector('b').textContent=i===18?v-64:v;
+ d.querySelector('.arc').setAttribute('stroke-dasharray',pct+' 100');
+ d.querySelector('.tick').setAttribute('transform','rotate('+(-135+pct*2.7)+' 32 32)')
+}
+function dials(){
+ document.querySelectorAll('.dial').forEach(d=>{
+  const i=+d.dataset.dial, max=+d.getAttribute('aria-valuemax');
+  let drag=null;
+  const set=v=>{if(state){v=clamp(Math.round(v),0,max);if(state[i]!==v)update(i,v);paintDial(d)}};
+  d.onpointerdown=e=>{if(!state)return;d.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,state[i]];e.preventDefault()};
+  d.onpointermove=e=>{if(drag&&d.hasPointerCapture(e.pointerId))set(drag[2]+(drag[1]-e.clientY+(e.clientX-drag[0])*.45)*(e.shiftKey?.1:.69))};
+  d.onpointerup=d.onpointercancel=d.onlostpointercapture=()=>{drag=null};
+  d.onkeydown=e=>{let dv=({ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10})[e.key];if(dv&&state){e.preventDefault();set(state[i]+dv)}};
+  d.onwheel=e=>{if(document.activeElement===d&&state){e.preventDefault();set(state[i]-Math.sign(e.deltaY))}}
+ })
+}
+function envelopeEditor(){
+ const el=$('env');if(!el)return;let drag=null;
+ const pt=e=>{let r=el.getBoundingClientRect();return [(e.clientX-r.left)*380/r.width,(e.clientY-r.top)*148/r.height]};
+ el.onpointerdown=e=>{
+  if(!state)return;
+  const [x,y]=pt(e),offset=32+(tab===1?op*21:126);
+  let nearest=0,best=30;
+  el.querySelectorAll('.handle').forEach((c,j)=>{let r=Math.hypot(+c.getAttribute('cx')-x,+c.getAttribute('cy')-y);if(r<best){nearest=j;best=r}});
+  if(best===30)return;
+  drag={j:nearest,o:offset};el.setPointerCapture(e.pointerId);e.preventDefault();
+ };
+ el.onpointermove=e=>{
+  if(!drag||!el.hasPointerCapture(e.pointerId))return;
+  const [x,y]=pt(e),j=drag.j,o=drag.o;
+  let rate=clamp(Math.round((j*90+99-x)*99/62),0,99),lev=clamp(Math.round((124-y)*99/106),0,99);
+  if(rate!==state[o+j])update(o+j,rate);
+  if(lev!==state[o+4+j])update(o+j+4,lev);
+  for(let i of [o+j,o+j+4]){let q=el.parentElement.querySelector('[data-index="'+i+'"]');q.value=state[i];readout(q)}
+  drawEnv(o-32)
+ };
+ el.onpointerup=el.onlostpointercapture=el.onpointercancel=()=>{drag=null}
+}
+function drawEnv(offset){
+ let el=$('env'),b=state.slice(offset+32,offset+40),sig=b.join(',');
+ if(el.dataset.eg===sig)return;el.dataset.eg=sig;
+ let y=v=>124-v*106/99,p=[[10,y(b[7])]],grid='',knobs='';
+ for(let i=0;i<4;i++){
+ let x=i*90+99-b[i]*62/99,h=y(b[i+4]);p.push([x,h]);
+ grid+='<path d="M'+(i*90+19)+' 11V126" stroke="#32424b"/><text x="'+(i*90+58)+'" y="141" text-anchor="middle">'+['1','2','3','4'][i]+'</text>';
+ knobs+='<circle class="handle" cx="'+x+'" cy="'+h+'" r="7" stroke-width="2.5" stroke="#ffac6e" fill="#172329"/>';
+ }
+ let points=p.map(q=>q.join(',')).join(' ');
+ el.innerHTML=grid+'<path d="M10 71H370 M10 125H370" stroke="#38474b"/><polygon points="10,125 '+points+' '+p[4][0]+',125" fill="#ffac6e18"/><polyline fill="none" points="'+points+'" stroke="#ffac6e" stroke-width="2.5"/>'+knobs
+}
+function allChoices(){return [...$('patch').options].map(x=>+x.value)}
+function choose(i){
+ if(!state)return;
+ if(i===state[1]&&!state[2]){$('library').close();return}
+ if(state[2]&&!confirm('Ungespeicherte Klangänderungen verwerfen?'))return;
+ if($('library').open)$('library').close();release();pending.clear();send(3,i,0)
+}
+function step(n){const l=allChoices();if(l.length&&state)choose(l[(l.indexOf(state[1])+n+l.length)%l.length])}
+let category='Alle';
+function labelAt(i){
+ if(i>=50)return String(i-41).padStart(2,'0');
+ return i===49?'04b':i===48?'IN':i<8?String(i+1).padStart(2,'0'):i<16?'U'+(i-7):'B'+(i-15)
+}
+function categoryOf(i){return i>=50?extra[i-50][1]:i===49?'Flächen':i<8?['Glocken','Piano','Bass','Flächen','Bläser','Glocken','Orgel','Basis'][i]:i<16?'Eigene':'Import'}
+function library(){
+ if(!state)return;
+ const list=allChoices(),cats=['Alle','Neu',...new Set(list.map(categoryOf))];
+ $('filters').replaceChildren();$('list').replaceChildren();
+ for(const cat of cats){let f=document.createElement('button');f.textContent=cat;f.classList.toggle('sel',cat===category);f.onclick=()=>{category=cat;library()};$('filters').append(f)}
+ const query=$('search').value.toLowerCase().trim();
+ list.forEach(i=>{
+ const cat=categoryOf(i),name=nameAt(i)||'Ohne Namen';
+ if(category==='Neu'?i<50:category!=='Alle'&&cat!==category)return;
+ if(!(labelAt(i)+' '+name+' '+cat).toLowerCase().includes(query))return;
+ let row=document.createElement('button');row.classList.toggle('sel',state[1]===i);
+ for(const [tag,t] of [['small',labelAt(i)],['span',name],['small',cat]]){
+ let node=document.createElement(tag);node.textContent=t;row.append(node)}
+ row.onclick=()=>choose(i);$('list').append(row)
+ });
+ $('matches').textContent=$('list').childElementCount+' / '+list.length;
+ $('list').scrollTop=0;
+ if(!$('list').childElementCount)$('list').textContent='Kein passender Klang.'
+}
+$('search').oninput=library;
+$('browse').onclick=()=>{if(!state)return;release();$('search').value='';category='Alle';library();$('library').showModal()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('speaker').onclick=()=>{if(state)send(17,0,state[610]?0:1)};
+function soundStatus(b){
+ const on=!!b[610];
+ $('speaker').setAttribute('aria-checked',on);
+ $('speaker').querySelector('span').textContent=on?'An':'Stumm';
+ $('rate').textContent=(b[611]?'DAC':'Amp')+' · '+hzName(b)+' ▾';
+ if(tab===0&&b.length>=1656)scope(new Int16Array(b.buffer,632,512))
+}
+let displayMode=0,lastDraw=0,lastTrace=new Int16Array(512);
+function mode(n){displayMode=n;$('scopeMode').classList.toggle('sel',!n);$('fftMode').classList.toggle('sel',!!n);lastDraw=0;scope(lastTrace)}
+function spectrum(y){
+ let n=512,re=new Float32Array(n),im=new Float32Array(n);
+ for(let i=0,j=0;i<n;++i){
+  re[j]=y[i]*(.5-.5*Math.cos(2*Math.PI*i/(n-1)));
+  let m=n>>1;while(m&&j&m){j^=m;m>>=1}j|=m;
+ }
+ for(let step=2;step<=n;step*=2){
+  for(let k=0;k<step/2;k++){
+   let c=Math.cos(2*Math.PI*k/step),s=-Math.sin(2*Math.PI*k/step);
+   for(let j=k;j<n;j+=step){
+    let h=j+step/2,r=re[h]*c-im[h]*s,t=re[h]*s+im[h]*c;
+    re[h]=re[j]-r;im[h]=im[j]-t;re[j]+=r;im[j]+=t
+   }
+  }
+ }
+ return re.slice(0,256).map((r,k)=>Math.hypot(r,im[k])/128)
+}
+function scope(data){
+ const c=$('scope');if(!c||!c.clientWidth||performance.now()-lastDraw<35&&lastDraw)return;
+ lastDraw=performance.now();lastTrace=data;
+ let w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=w*d;c.height=h*d}
+ const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ g.strokeStyle='#253b3c';g.lineWidth=.8;g.beginPath();
+ for(let i=1;i<12;i++){g.moveTo(i*w/12,0);g.lineTo(i*w/12,h)}
+ for(let i=1;i<6;i++){g.moveTo(0,i*h/6);g.lineTo(w,i*h/6)}g.stroke();
+ let max=0;for(let x of data)max=Math.max(max,Math.abs(x));
+ $('reading').textContent=max>0?Math.round(20*Math.log10(max/32768))+' dBFS':'Stille';
+ if(!displayMode){
+  $('axisX').textContent=(hzValue(state)===48000?'10,7':'11,6')+' ms · Auto';
+  g.lineWidth=1.65;g.strokeStyle='#93efcc';g.shadowBlur=6;g.shadowColor='#69dca95e';g.beginPath();
+  for(let i=0;i<512;i++){let x=i*w/511,y=h/2-data[i]/Math.max(100,max)*h*.41;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.shadowBlur=0
+ }else{
+  $('axisX').textContent='0 – '+(hzValue(state)===48000?'24':'22,05')+' kHz · FFT 512';
+  const bins=spectrum(data),cols=72;
+  let grad=g.createLinearGradient(0,h,0,0);grad.addColorStop(0,'#367b77');grad.addColorStop(.7,'#94efcd');grad.addColorStop(1,'#ffb77a');g.fillStyle=grad;
+  for(let k=0;k<cols;k++){
+   let from=Math.floor(256*(k/cols)**1.5),to=Math.floor(256*((k+1)/cols)**1.5);
+   let amp=Math.max(...bins.slice(from,Math.max(to,from+1)));
+   let value=Math.max(0,1+20*Math.log10((amp+.00001)/32768)/90);
+   g.fillRect(k*w/cols,h*(1-value),Math.max(1,w/cols-1),value*h)
+  }
+ }
+}
+let flashing=false;
+let audioWait=null,audioSnapshot='',audioTimeout=0;
+const hzValue=b=>b?(b[630]|(b[631]<<8))||48000:44100;
+const hzName=b=>hzValue(b)===48000?'48 kHz':'44,1 kHz';
+const moduleName=i=>i?'PCM5102A':'MAX98357A';
+function audioStatus(b){
+ const dev=+b[611],rate=+(hzValue(b)===48000),stage=b[615],busy=b[612]>=1&&b[612]<=4;
+ const snap=[dev,rate,b[613],b[614]].join(',');
+ const switching=stage===1||stage===2;
+ if(audioWait&&!switching){
+  if(dev===audioWait.dev&&rate===audioWait.rate&&b[613+dev]===audioWait.trim){
+   audioWait=null;audioSnapshot='';
+  }else if(stage===3||stage===4||Date.now()>audioWait.until){
+   audioWait=null;audioTimeout=Date.now()+4500;
+  }
+ }
+ if(!audioWait&&audioSnapshot!==snap){
+  $('module24').value=dev;$('hz24').value=rate;$('gain24').value=b[613+dev];audioSnapshot=snap;
+ }
+ const pick=+$('module24').value,trim=+$('gain24').value;
+ const dirty=pick!==dev||+$('hz24').value!==rate||trim!==b[613+dev];
+ const locked=flashing||busy||switching||!!audioWait||ws?.readyState!==1||!(b[31]&1);
+ $('currentAudio').textContent=moduleName(dev)+' · '+hzName(b);
+ for(const id of ['module24','hz24','gain24'])$(id).disabled=locked;
+ const hint=pick?'Line-Out an Aktivboxen oder Verstärker.':'Lautsprecher am Modulausgang.';
+ $('audioHint').textContent=hint+(trim>2?' Verstärkung aktiv. Master vorher absenken.':'');
+ $('audioApply').disabled=locked||(!dirty&&stage!==5);
+ $('audioApply').textContent=audioWait||switching?'Wechsle …':stage===5&&!dirty?'Speichern wiederholen':'Übernehmen';
+ let msg=!(b[31]&1)?'Audio offline. Bitte Gerät neu starten.':busy?'Stimmentest läuft.':flashing?'Update läuft.':switching||audioWait?'Einstellungen werden übernommen …':
+ stage===3?'Wechsel gerade nicht möglich. Erneut versuchen.':stage===4?'Taktwechsel fehlgeschlagen. Bisherige Einstellung prüfen.':
+ stage===5?'Aktiv, aber nicht dauerhaft gespeichert.':Date.now()<audioTimeout?'Keine Bestätigung erhalten.':dirty?'Noch nicht übernommen.':'Aktiv · bleibt nach dem Neustart erhalten.';
+ $('audioMsg').classList.toggle('warn',stage>=3||dirty||!(b[31]&1));
+ if($('audioMsg').textContent!==msg)$('audioMsg').textContent=msg;
+}
+$('module24').onchange=()=>{
+ if(!state)return;
+ $('gain24').value=state[613+(+$('module24').value)];audioStatus(state)
+};
+$('gain24').onchange=$('hz24').onchange=()=>{if(state)audioStatus(state)};
+$('audioApply').onclick=()=>{
+ if(!state||$('audioApply').disabled||ws?.readyState!==1||flashing)return;
+ const dev=+$('module24').value,rate=+$('hz24').value,trim=+$('gain24').value;
+ audioTimeout=0;audioWait={dev,rate,trim,until:Date.now()+3000};
+ release();send(19,2*dev+rate,trim);audioStatus(state)
+};
+$('sys').onclick=$('dsp').onclick=$('rate').onclick=e=>{
+ audioSnapshot='';audioTimeout=0;
+ release();$('system').showModal();if(state)systemStatus(state);
+ $('system').scrollTop=e.currentTarget.id==='dsp'?$('system').scrollHeight:0
+};
+$('otaFile').onchange=()=>{
+ $('otaMsg').textContent='';$('progress').hidden=true;$('flash').disabled=!$('otaFile').files.length
+};
+$('system').addEventListener('cancel',e=>{if(flashing)e.preventDefault()});
+$('startTest').onclick=()=>{
+ if(!state)return;
+ if(state[612]>=1&&state[612]<=4){send(18,0,0);return}
+ release();send(18,1,0)
+};
+function systemStatus(b){
+ if(!$('system').open)return;
+ audioStatus(b);
+ const phase=b[612],busy=phase>=1&&phase<=4;
+ const duration=hzValue(b)===48000?'2':'2,18';
+ if(!flashing)$('flash').disabled=!$('otaFile').files.length||!!audioWait||[1,2].includes(b[615]);
+ $('startTest').textContent=busy?'Abbrechen':'Messung starten';
+ $('startTest').disabled=flashing||!!audioWait||[1,2].includes(b[615]);
+ let rows='';
+ for(let i=0;i<4;i++){let p=616+3*i;
+ rows+='<tr><td>'+((i+1)*4)+'</td><td>'+(b[p+1]?b[p]+' %':'–')+'</td><td>'+(b[p+1]?b[p+1]+' %':'–')+'</td><td>'+(b[p+1]?b[p+2]:'–')+'</td></tr>'}
+ let stable=0;
+ for(let i=0;i<4;i++){let p=616+i*3;if(!b[p+1]||b[p+2]||b[p+1]>100||b[p]>90)break;stable=4*(i+1)}
+ const result=(phase===5||phase===6)&&stable?' · Bis '+stable+' Stimmen ohne Zeitüberschreitung mit diesem Klang.':'';
+ $('bench').innerHTML='<table><thead><tr><th>Noten</th><th>Mittel</th><th>Spitze</th><th>&gt; '+duration+' ms</th></tr></thead><tbody>'+rows+'</tbody></table><p class="sub">'+(busy?'Teste '+4*phase+' Stimmen …':phase===5?'Messung beendet. Reserve für schnelle Akkorde lassen.':phase===6?'Gestoppt · Auslastung zu hoch':phase===7?'Abgebrochen':'Je Block stehen '+duration+' ms zur Verfügung.')+result+'</p><p class="sub">DSP-Fehler '+b[30]+'</p>';
+ if(!flashing)$('otaState').textContent=(localSetup?'Setup-WLAN':'Heimnetz')+' · '+location.hostname;
+}
+$('flash').onclick=async()=>{
+ if(flashing||audioWait||state&&[1,2].includes(state[615]))return;
+ const f=$('otaFile').files[0],info=$('otaMsg');
+ if(!f||f.size<65536||f.size>0x140000)return info.textContent='Studio-App zwischen 64 und 1280 KiB wählen.';
+ let bin;
+ try{bin=new Uint8Array(await f.arrayBuffer())}catch(e){info.textContent='Datei nicht lesbar.';return}
+ const marker=OTA_PRODUCT_JSON;
+ if(bin[0]!==233||bin[12]!==9||bin[13]||bin[23]!==1||bin[32]!==50||bin[33]!==84||bin[34]!==205||bin[35]!==171||!new TextDecoder('latin1').decode(bin).includes(marker))return info.textContent='Keine passende Studio-App. Kein kombiniertes Image verwenden.';
+ const view=new DataView(bin.buffer);let end=24;
+ for(let j=0;j<bin[1];j++){if(end+8>bin.length)return info.textContent='Datei unvollständig.';end+=8+view.getUint32(end+4,true)}
+ if(!bin[1]||bin[1]>16||(Math.floor(end/16)+1)*16+32!==bin.length)return info.textContent='Dateigröße passt nicht zur App.';
+ if(!confirm(f.name+' installieren? Ungespeicherte Änderungen gehen beim Neustart verloren.'))return;
+ send(2,0,0);
+ $('otaFile').disabled=true;$('startTest').disabled=true;$('otaState').textContent='Übertragung …';$('progress').value=0;
+ flashing=true;if(state)audioStatus(state);$('system').querySelector('button').disabled=true;$('flash').disabled=true;$('progress').hidden=false;
+ info.textContent='Gerät am Strom lassen …';
+ let upload=new XMLHttpRequest();upload.open('POST','/ota');upload.timeout=140000;
+ upload.setRequestHeader('X-Phasenwerk3-Image',marker);
+ upload.upload.onprogress=e=>{if(e.lengthComputable){
+ let pct=Math.round(e.loaded/e.total*100);$('progress').value=pct;
+ $('otaState').textContent=pct===100?'Datei wird geprüft …':pct+' % übertragen'
+ }};
+ upload.onloadend=()=>{
+  if(upload.status===200&&upload.responseText==='OK'){
+   info.textContent=localSetup?'Update geprüft. Nach dem Neustart den Editor im Heimnetz öffnen.':'Update geprüft. Synth startet neu. Der Editor verbindet sich wieder …';
+   $('otaState').textContent='Upload vollständig';$('otaBox').hidden=true;$('progress').value=100;
+   $('system').querySelector('button').disabled=false;
+   let attempts=0;
+   const refresh=setInterval(()=>{
+    ++attempts;
+    if(attempts>=4&&ws?.readyState===1){clearInterval(refresh);location.reload()}
+    else if(attempts>=25){clearInterval(refresh);info.textContent='WLAN prüfen und den Editor erneut öffnen.'}
+   },1000)
+  }else{
+   info.textContent=upload.responseText||'Keine Bestätigung. Gerätestatus und WLAN prüfen.';
+   flashing=false;$('progress').hidden=true;$('otaFile').disabled=false;$('flash').disabled=false;$('system').querySelector('button').disabled=false;$('startTest').disabled=false
+  }
+ };
+ upload.send(bin)
+};
+
+const fingers=new Map(),latched=new Set();
+function paint(k,yes){$('key'+k)?.classList.toggle('play',yes)}
+function hit(id,k){
+ if(fingers.get(id)===k)return;lift(id);if(k==null)return;
+ if(hold&&latched.has(k)){latched.delete(k);send(1,k,0);paint(k,false);return}
+ fingers.set(id,k);send(1,k,107);paint(k,true)
+}
+function lift(id){
+ let k=fingers.get(id);if(k===undefined)return;fingers.delete(id);
+ if(hold){latched.add(k);return}if(![...fingers.values()].includes(k)){send(1,k,0);paint(k,false)}
+}
+function release(){
+ fingers.clear();latched.clear();hold=false;$('hold').classList.remove('sel');
+ document.querySelectorAll('.key.play').forEach(x=>x.classList.remove('play'));send(10,0,0)
+}
+function keyboard(){
+ release();let h='',count=0;
+ for(let j=0;j<=24;j++){
+ const k=base+j,black=[1,3,6,8,10].includes(k%12);
+ h+='<button type="button" class="key '+(black?'black':'')+'" id="key'+k+'" data-note="'+k+'" aria-label="MIDI '+k+'" style="'+(black?'left:'+((count-.315)*100/15)+'%;width:4.2%':'')+'">'+(k%12===0?'<small>C'+(k/12-1)+'</small>':'')+'</button>';
+ if(!black)count++;
+ }
+ $('keys').innerHTML=h;$('oct').textContent='C'+(base/12-1)+' – C'+(base/12+1);
+}
+const keys=$('keys');
+function keyUnder(e){let x=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-note]');return x?+x.dataset.note:null}
+keys.onpointerdown=e=>{e.preventDefault();keys.setPointerCapture(e.pointerId);hit(e.pointerId,keyUnder(e))};
+keys.onpointermove=e=>{if(keys.hasPointerCapture(e.pointerId))hit(e.pointerId,keyUnder(e))};
+keys.onpointerup=keys.onpointercancel=keys.onlostpointercapture=e=>lift(e.pointerId);
+keys.oncontextmenu=e=>e.preventDefault();
+const keymap='awsedftgzhujk';
+document.onkeydown=e=>{
+ if(document.querySelector('dialog[open]')||e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ let id=e.key.toLowerCase(),i=keymap.indexOf(id);if(i>=0)hit(id,base+i);if(id==='escape')$('panic').click()
+};
+document.onkeyup=e=>lift(e.key.toLowerCase());
+window.addEventListener('blur',release);window.addEventListener('pagehide',release);
+document.onvisibilitychange=()=>{if(document.hidden)release()};
+$('down').onclick=()=>{base=Math.max(12,base-12);keyboard()};$('up').onclick=()=>{base=Math.min(96,base+12);keyboard()};
+$('panic').onclick=()=>{release();send(2,0,0)};
+$('hold').onclick=()=>{if(hold)release();else{hold=true;$('hold').classList.add('sel')}};
+$('patch').onchange=e=>{const target=+e.target.value;e.target.blur();if(state[2]&&!confirm('Ungespeicherte Klangänderungen verwerfen?')){e.target.value=state[1];return}release();pending.clear();if($('label'))delete $('label').dataset.changed;send(3,target,0)};
+$('vol').innerHTML=ctl('Pegel',3,100);show(0);keyboard();bind();
+</script></body></html>
