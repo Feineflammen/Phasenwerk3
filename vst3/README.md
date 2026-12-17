@@ -35,6 +35,6 @@ Ein Stern am Namen zeigt Änderungen an den DX7-Parametern an. **Sichere Änderu
 
 ## Prüfstand
 
-Der plattformübergreifende Kern bestand unter Linux alle 47 Tests des Steinberg-Validators. Abtastraten außerhalb des unterstützten Bereichs wurden dabei abgelehnt. Separate Tests prüften alle 44 Sounds, unterschiedliche Puffergrößen, Projektdaten und SysEx. Die Windows-Datei wurde für x64 kompiliert und auf Dateiformat, exportierte Funktionen und DLL-Abhängigkeiten geprüft. Das Plugin wurde außerdem in einer Windows-DAW getestet, einschließlich Bedienung der Oberfläche.
+Der plattformübergreifende Kern bestand unter Linux alle 47 Tests des Steinberg-Validators. Abtastraten außerhalb des unterstützten Bereichs wurden dabei abgelehnt. Separate Tests prüften alle 44 Sounds, unterschiedliche Puffergrößen, Projektdaten und SysEx. Die Windows-Datei wurde für x64 kompiliert und auf Dateiformat, exportierte Funktionen und DLL-Abhängigkeiten geprüft. Das Plugin wurde außerdem in einer Windows-DAW getestet, einschließlich Bedienung der Oberfläche. Die Bilder sind Vorschauen aus dem Layoutcode. Die Windows-Schrift kann leicht abweichen.
 
 Hinweise zu übernommenen Komponenten stehen unter `Licenses`.
